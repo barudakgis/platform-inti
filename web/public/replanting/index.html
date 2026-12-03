@@ -787,6 +787,12 @@ tr.pilih td{background:#FFF8DB}
 .peta-alat button{width:42px;height:42px;border-radius:8px;border:1px solid var(--garis);background:var(--muka);cursor:pointer;font-size:18px;box-shadow:var(--bayang)}
 .peta-atas{position:absolute;z-index:500;top:10px;left:54px;right:62px;display:flex;gap:6px;flex-wrap:wrap}
 .peta-atas select{width:auto;min-height:36px;padding:4px 8px;box-shadow:var(--bayang)}
+.pilih-dasar{position:absolute;z-index:600;top:10px;right:60px;background:var(--muka);border:1px solid var(--garis);border-radius:10px;padding:8px;box-shadow:var(--bayang);width:210px;max-width:calc(100% - 80px)}
+.pilih-dasar button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:1px solid transparent;border-radius:8px;padding:4px 6px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.pilih-dasar button:hover{background:var(--muka-2)}
+.pilih-dasar button[aria-pressed="true"]{border-color:var(--daun);background:var(--muka-2);font-weight:700}
+.dasar-ikon{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:18px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.dasar-osm{background:#F2EFE9}.dasar-satelit{background:#2F4A2C}.dasar-topo{background:#E8E3C8}.dasar-kustom{background:#DDE8F3}.dasar-kosong{background:#E3EAE1}
 .legenda{position:absolute;z-index:500;left:10px;bottom:24px;background:var(--muka);border:1px solid var(--garis);border-radius:8px;padding:8px 10px;font-size:13px;max-width:230px;box-shadow:var(--bayang)}
 .legenda button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:3px 2px;cursor:pointer;width:100%;text-align:left}
 .legenda button[aria-pressed="true"]{font-weight:800;text-decoration:underline}
@@ -804,6 +810,18 @@ tr.pilih td{background:#FFF8DB}
 .modal{background:var(--muka);width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;border-radius:14px 14px 0 0}
 @media (min-width:720px){.modal{border-radius:14px}}
 .modal.lebar{max-width:1080px}
+.modal.penuh{max-width:min(1500px,98vw);height:96vh;max-height:96vh}
+.modal.penuh .modal-isi{display:flex;flex-direction:column;min-height:0}
+.pv-wadah{flex:1;min-height:0;overflow:auto;background:#7d857f;border-radius:8px;padding:12px;display:flex}
+.pv-lembar{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);flex:none;margin:auto}
+.pv-lembar svg{display:block;width:100%;height:auto}
+@media (min-width:760px){.ct-pratinjau{position:sticky;top:calc(var(--tinggiKepala,0px) + 8px);max-height:calc(100vh - var(--tinggiKepala,0px) - 16px)}.ct-pratinjau #ctPratinjau svg{max-height:calc(100vh - var(--tinggiKepala,0px) - 90px)}}
+.lg-baris{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.lg-baris input[type=text]{flex:1;min-width:0;min-height:36px;padding:4px 8px}
+.lg-baris input[type=color]{width:38px;height:34px;padding:1px;border:1px solid var(--garis);border-radius:6px;background:var(--muka);flex:none}
+.lg-baris input[type=checkbox]{width:20px;height:20px;flex:none}
+.lg-baris select{width:auto;min-height:36px;padding:4px}
+.lg-garis{width:38px;height:4px;flex:none;border-radius:2px}
 .modal-kepala{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--garis)}
 .modal-kepala h2{margin:0;font-size:17px;flex:1;min-width:0}
 .modal-isi{padding:14px;overflow:auto;flex:1}
@@ -880,6 +898,7 @@ svg text{font-family:var(--fon)}
   .legenda button{min-height:36px}
   .peta-atas select,.peta-atas select:not([multiple]){min-height:42px;height:42px}
   .legenda .legenda-judul{min-height:42px}
+  .lg-baris input[type=checkbox]{width:24px;height:24px}.lg-baris input[type=text],.lg-baris select,.lg-baris .tbl{min-height:44px;min-width:44px}.lg-baris input[type=color]{width:44px;height:44px}
   #saringan select{min-height:40px}
 }
 @media print{
@@ -917,7 +936,7 @@ svg text{font-family:var(--fon)}
  * persis; jangan menyunting salinannya, sunting berkas ini lalu rakit ulang.
  * ===================================================================== */
 
-var MESIN_VERSI = '1.3.0';
+var MESIN_VERSI = '1.3.1';
 
 var KRITERIA = [
   { k: 'umur', label: 'Umur tanaman' },
@@ -1549,7 +1568,7 @@ window.SUPA = (function () {
  * persis; jangan menyunting salinannya, sunting berkas ini lalu rakit ulang.
  * ===================================================================== */
 
-var MESIN_VERSI = '1.3.0';
+var MESIN_VERSI = '1.3.1';
 
 var KRITERIA = [
   { k: 'umur', label: 'Umur tanaman' },
@@ -2028,7 +2047,7 @@ if (typeof module !== 'undefined' && module.exports) {
  * ===================================================================== */
 
 var APP_NAMA = 'SawitGIS Replanting';
-var APP_VERSI = '1.3.0';
+var APP_VERSI = '1.3.1';
 var SESI_HARI = 30;
 var MAKS_GAGAL = 5;
 var KUNCI_MENIT = 15;
@@ -2145,7 +2164,7 @@ function setupSawitGIS() {
   if (!ambilSetelan('bobot')) simpanSetelanMentah('bobot', rapikanBobot(BOBOT_BAWAAN), 'setup');
   if (!ambilSetelan('parameter')) simpanSetelanMentah('parameter', gabungParam(null, tahunSekarang()), 'setup');
   if (!ambilSetelan('header')) simpanSetelanMentah('header', { judul: 'SawitGIS', lencana: 'Replanting DSS', subjudul: 'Perencanaan Replanting Kelapa Sawit', catatan: '', ikon: '🌴', logo: '' }, 'setup');
-  if (!ambilSetelan('peta')) simpanSetelanMentah('peta', { jenis: 'kosong', url: '', lapis: '', atribusi: '', maksZoom: 19 }, 'setup');
+  if (!ambilSetelan('peta')) simpanSetelanMentah('peta', { jenis: 'kosong', url: '', lapis: '', atribusi: '', maksZoom: 19, bawaan: 'osm', tanpaInternet: false }, 'setup');
 }
 
 function buatAdmin(email, pin, nama) {
@@ -2890,13 +2909,47 @@ function apiSetelanSimpan(d, saya) {
     var url = teks(v.url, 500);
     if (jenis !== 'kosong' && !/^https:\/\//.test(url)) throw new Error('URL peta dasar harus https://');
     if (jenis !== 'kosong' && !teks(v.atribusi, 200)) throw new Error('Atribusi wajib diisi sesuai syarat penyedia peta');
-    nilai = { jenis: jenis, url: jenis === 'kosong' ? '' : url, lapis: teks(v.lapis, 100), atribusi: teks(v.atribusi, 200), maksZoom: Math.max(1, Math.min(22, angka(v.maksZoom, 19))) };
+    // bawaan: peta dasar yang tampil pertama untuk semua pengguna (osm/satelit/topo/kustom/kosong);
+    // tanpaInternet: sembunyikan OpenStreetMap/citra/topo (organisasi yang hanya boleh memakai layanannya sendiri)
+    var bawaan = ['osm', 'satelit', 'topo', 'kustom', 'kosong'].indexOf(v.bawaan) >= 0 ? v.bawaan : 'osm';
+    if (bawaan === 'kustom' && jenis === 'kosong') throw new Error('Isi layanan peta organisasi dulu sebelum menjadikannya bawaan');
+    if (v.tanpaInternet && (bawaan === 'osm' || bawaan === 'satelit' || bawaan === 'topo')) bawaan = jenis === 'kosong' ? 'kosong' : 'kustom';
+    nilai = { jenis: jenis, url: jenis === 'kosong' ? '' : url, lapis: teks(v.lapis, 100), atribusi: teks(v.atribusi, 200), maksZoom: Math.max(1, Math.min(22, angka(v.maksZoom, 19))),
+      nama: teks(v.nama, 40), bawaan: bawaan, tanpaInternet: !!v.tanpaInternet };
   } else if (k === 'tataLetak') {
-    nilai = { instansi: teks(v.instansi, 80), penyusun: teks(v.penyusun, 80), pemeriksa: teks(v.pemeriksa, 80), nomorLembar: teks(v.nomorLembar, 40), sumberData: teks(v.sumberData, 200) };
+    nilai = { instansi: teks(v.instansi, 80), penyusun: teks(v.penyusun, 80), pemeriksa: teks(v.pemeriksa, 80), nomorLembar: teks(v.nomorLembar, 40), sumberData: teks(v.sumberData, 200), legenda: rapikanLegenda(v.legenda) };
   } else throw new Error('Kunci setelan tidak dikenal');
   simpanSetelanMentah(k, nilai, saya.email);
   catatLog(saya.email, 'setelan_' + k, k, JSON.stringify(nilai).substr(0, 300));
   return nilai;
+}
+
+/* Legenda cetak yang diubah pengguna: hanya teks pendek, warna #rrggbb, dan ya/tidak */
+function rapikanLegenda(L) {
+  if (!L || typeof L !== 'object') return null;
+  var warna = function (w) { return /^#[0-9a-fA-F]{6}$/.test(String(w || '')) ? String(w) : ''; };
+  var kunci = function (k) { return /^[A-Za-z0-9_\-]{1,20}$/.test(k); };
+  var o = { judul: teks(L.judul, 40) || 'Legenda', jumlah: L.jumlah !== false, sembunyiKosong: !!L.sembunyiKosong, kelas: {}, infra: {}, tambahan: [] };
+  Object.keys(L.kelas || {}).slice(0, 10).forEach(function (t) {
+    if (!kunci(t) || typeof L.kelas[t] !== 'object') return;
+    var kl = {};
+    Object.keys(L.kelas[t]).slice(0, 40).forEach(function (k) {
+      var x = L.kelas[t][k]; if (!kunci(k) || !x || typeof x !== 'object') return;
+      var y = {}; if (x.t === false) y.t = false; if (warna(x.w)) y.w = warna(x.w); if (teks(x.l, 60)) y.l = teks(x.l, 60);
+      if (Object.keys(y).length) kl[k] = y;
+    });
+    if (Object.keys(kl).length) o.kelas[t] = kl;
+  });
+  Object.keys(L.infra || {}).slice(0, 20).forEach(function (j) {
+    var x = L.infra[j]; if (!kunci(j) || !x || typeof x !== 'object') return;
+    var y = {}; if (x.t === false) y.t = false; if (teks(x.l, 60)) y.l = teks(x.l, 60);
+    if (Object.keys(y).length) o.infra[j] = y;
+  });
+  (Array.isArray(L.tambahan) ? L.tambahan : []).slice(0, 10).forEach(function (t) {
+    if (!t || !teks(t.l, 60)) return;
+    o.tambahan.push({ s: ['kotak', 'arsir', 'garis', 'titik'].indexOf(t.s) >= 0 ? t.s : 'kotak', w: warna(t.w) || '#1D5FA8', l: teks(t.l, 60) });
+  });
+  return o;
 }
 
 /* ---------------- API: pengguna ---------------- */
@@ -3799,7 +3852,7 @@ var LISENSI_PMTILES = "BSD 3-Clause License\n\nCopyright 2021 Protomaps LLC\n\nR
 </script>
 <script>
 /* ================= 01-inti.js : keadaan, API, luring ================= */
-var VERSI_KLIEN = '1.3.0';
+var VERSI_KLIEN = '1.3.1';
 var MODE = window.DEMO ? 'demo' : window.SUPA ? 'supa' : (typeof google !== 'undefined' && google.script && google.script.run) ? 'gas' : 'pwa';
 /* Nama tempat data disimpan, untuk teks di layar */
 var NAMA_PENYIMPANAN = MODE === 'supa' ? 'database' : 'Spreadsheet';
@@ -4046,7 +4099,7 @@ function bukaModal(judul, isiHtml, opsi) {
   _modalSelesai = opsi.saatTutup || null;
   var t = document.createElement('div');
   t.id = 'tirai'; t.className = 'tirai';
-  t.innerHTML = '<div class="modal' + (opsi.lebar ? ' lebar' : '') + '" role="dialog" aria-modal="true" aria-labelledby="modalJudul">' +
+  t.innerHTML = '<div class="modal' + (opsi.lebar ? ' lebar' : '') + (opsi.kelas ? ' ' + opsi.kelas : '') + '" role="dialog" aria-modal="true" aria-labelledby="modalJudul">' +
     '<div class="modal-kepala"><h2 id="modalJudul">' + judul + '</h2><button class="tbl kecil" data-tutup aria-label="Tutup">✕</button></div>' +
     '<div class="modal-isi">' + isiHtml + '</div>' + (opsi.kaki ? '<div class="modal-kaki">' + opsi.kaki + '</div>' : '') + '</div>';
   t.addEventListener('click', function (e) { if (e.target === t || e.target.closest('[data-tutup]')) tutupModal(); });
@@ -4504,12 +4557,68 @@ function matikanPeta() {
   P.peta = null; P.lapBlok = null; P.lapLabel = null; P.lapInfra = null; P.lapUser = []; P.lapFoto = []; P.dasar = null; P.gps = null; P.dipusatkan = false;
 }
 
-function pasangPetaDasar(peta, wadahEl) {
-  var cfg = S.data.setelan.peta || { jenis: 'kosong' };
-  wadahEl.classList.toggle('peta-kisi', cfg.jenis === 'kosong' || !cfg.url);
-  if (cfg.jenis === 'xyz' && cfg.url) return L.tileLayer(cfg.url, { attribution: esc(cfg.atribusi), maxZoom: cfg.maksZoom || 19, crossOrigin: true }).addTo(peta);
-  if (cfg.jenis === 'wms' && cfg.url) return L.tileLayer.wms(cfg.url, { layers: cfg.lapis, format: 'image/png', transparent: true, attribution: esc(cfg.atribusi), maxZoom: cfg.maksZoom || 19 }).addTo(peta);
+/* ---------- Peta dasar ----------
+ * Tiga peta dasar internet siap pakai (seperti aplikasi SawitGIS lainnya) + layanan milik organisasi
+ * (Setelan ▸ Peta dasar) + kisi polos untuk luring. Pilihan terakhir diingat per perangkat. */
+var PETA_DASAR = {
+  osm: { nama: 'OpenStreetMap', ikon: '🗺', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maksAsli: 19,
+    atribusi: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors', atribusiTeks: '© OpenStreetMap contributors' },
+  satelit: { nama: 'Citra satelit', ikon: '🛰', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maksAsli: 18,
+    atribusi: 'Citra © Esri, Maxar, Earthstar Geographics, GIS User Community', atribusiTeks: 'Citra © Esri, Maxar, Earthstar Geographics, GIS User Community' },
+  topo: { nama: 'Topografi', ikon: '⛰', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', maksAsli: 17,
+    atribusi: '© OpenStreetMap contributors, SRTM · gaya © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)', atribusiTeks: '© OpenStreetMap contributors, SRTM · gaya © OpenTopoMap (CC-BY-SA)' }
+};
+function cfgPetaOrg() { return (S.data && S.data.setelan.peta) || {}; }
+function adaPetaKustom() { var c = cfgPetaOrg(); return !!(c.url && (c.jenis === 'xyz' || c.jenis === 'wms')); }
+/* Daftar pilihan peta dasar yang tersedia untuk organisasi ini: [[kode, nama, ikon]] */
+function daftarPetaDasar() {
+  var c = cfgPetaOrg(), o = [];
+  if (!c.tanpaInternet) Object.keys(PETA_DASAR).forEach(function (k) { o.push([k, PETA_DASAR[k].nama, PETA_DASAR[k].ikon]); });
+  if (adaPetaKustom()) o.push(['kustom', c.nama || 'Peta organisasi', '🏢']);
+  o.push(['kosong', 'Kisi polos (luring)', '▦']);
+  return o;
+}
+/* Peta dasar bawaan organisasi. Data lama (sebelum v1.3.1) tanpa "bawaan": layanan kustom bila ada, selain itu OpenStreetMap. */
+function petaDasarBawaan() {
+  var c = cfgPetaOrg(), ada = daftarPetaDasar().map(function (x) { return x[0]; });
+  var b = c.bawaan || (adaPetaKustom() ? 'kustom' : 'osm');
+  return ada.indexOf(b) >= 0 ? b : ada[0];
+}
+function petaDasarAktif() {
+  var p = S.pref.petaDasar, ada = daftarPetaDasar().map(function (x) { return x[0]; });
+  return p && ada.indexOf(p) >= 0 ? p : petaDasarBawaan();
+}
+/* Konfigurasi ubin {jenis, url, lapis, atribusi, atribusiTeks, maksAsli} untuk peta & cetak */
+function cfgPetaDasar(kode) {
+  if (PETA_DASAR[kode]) return Object.assign({ jenis: 'xyz' }, PETA_DASAR[kode]);
+  if (kode === 'kustom' && adaPetaKustom()) { var c = cfgPetaOrg(); return { jenis: c.jenis, url: c.url, lapis: c.lapis, atribusi: esc(c.atribusi), atribusiTeks: c.atribusi, maksAsli: c.maksZoom || 19, nama: c.nama || 'Peta organisasi' }; }
   return null;
+}
+function pasangPetaDasar(peta, wadahEl, kode) {
+  kode = kode || petaDasarAktif();
+  var cfg = cfgPetaDasar(kode);
+  // Kisi selalu ada di bawah ubin: saat luring/ubin gagal tampil kisi, bukan abu-abu kosong
+  wadahEl.classList.add('peta-kisi');
+  if (!cfg) return null;
+  var op = { attribution: cfg.atribusi, maxNativeZoom: cfg.maksAsli || 19, maxZoom: 22, crossOrigin: true };
+  if (cfg.jenis === 'wms') return L.tileLayer.wms(cfg.url, Object.assign(op, { layers: cfg.lapis, format: 'image/png', transparent: true })).addTo(peta);
+  return L.tileLayer(cfg.url, Object.assign(op, { subdomains: 'abc' })).addTo(peta);
+}
+function gantiPetaDasar(kode, tanpaSimpan) {
+  if (!tanpaSimpan) { S.pref.petaDasar = kode; simpanLokal(KUNCI_PREF, S.pref); }
+  if (!P.peta) return;
+  if (P.dasar) { P.peta.removeLayer(P.dasar); P.dasar = null; }
+  P.dasar = pasangPetaDasar(P.peta, $('#peta'), kode);
+  if (P.dasar) P.dasar.bringToBack();
+  var t = $('#tblDasar'); if (t) { var x = daftarPetaDasar().filter(function (d) { return d[0] === kode; })[0]; t.textContent = x ? x[2] : '🗺'; t.title = 'Peta dasar: ' + (x ? x[1] : ''); }
+  renderPilihDasar();
+}
+function renderPilihDasar() {
+  var el = $('#pilihDasar'); if (!el) return;
+  var aktif = petaDasarAktif();
+  el.innerHTML = '<div class="kecil" style="font-weight:800;margin:0 2px 4px">Peta dasar</div>' + daftarPetaDasar().map(function (d) {
+    return '<button data-dasar="' + d[0] + '" aria-pressed="' + (d[0] === aktif) + '"><span class="dasar-ikon dasar-' + d[0] + '">' + d[2] + '</span><span>' + esc(d[1]) + '</span></button>';
+  }).join('') + (S.online ? '' : '<div class="kecil redup" style="margin-top:4px">Luring: peta internet tidak dapat dimuat.</div>');
 }
 
 function renderPeta(isi) {
@@ -4521,15 +4630,15 @@ function renderPeta(isi) {
     '<div class="peta-wadah" id="petaWadah"><div id="peta"></div>' +
     '<div class="peta-atas"><select id="pilTema" aria-label="Tema peta">' + TEMATIK.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === tema ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select>' +
     '<select id="pilLompat" aria-label="Lompat ke blok"><option value="">Lompat ke blok…</option>' + blokDenganPoli.map(function (b) { return '<option>' + esc(b.id) + '</option>'; }).join('') + '</select></div>' +
-    '<div class="peta-alat"><button id="tblPenuh" title="Layar penuh" aria-label="Layar penuh">⛶</button><button id="tblPusat" title="Pusatkan ke semua blok" aria-label="Pusatkan">🎯</button><button id="tblGps" title="Lokasi saya" aria-label="Lokasi saya">📍</button><button id="tblLapisan" title="Lapisan" aria-label="Lapisan">☰</button></div>' +
-    '<div class="legenda" id="legenda"></div></div>' +
+    '<div class="peta-alat"><button id="tblDasar" title="Peta dasar" aria-label="Pilih peta dasar" aria-haspopup="true" aria-expanded="false">🗺</button><button id="tblPenuh" title="Layar penuh" aria-label="Layar penuh">⛶</button><button id="tblPusat" title="Pusatkan ke semua blok" aria-label="Pusatkan">🎯</button><button id="tblGps" title="Lokasi saya" aria-label="Lokasi saya">📍</button><button id="tblLapisan" title="Lapisan" aria-label="Lapisan">☰</button></div>' +
+    '<div class="pilih-dasar" id="pilihDasar" hidden></div><div class="legenda" id="legenda"></div></div>' +
     (tanpa ? '<p class="redup kecil">' + tanpa + ' blok belum punya poligon sehingga tidak tampil di peta. Tambahkan lewat Data Blok ▸ Impor Geometri.</p>' : '') +
-    (S.data.setelan.peta && S.data.setelan.peta.jenis === 'kosong' ? '<p class="redup kecil">Peta dasar: kisi polos (tanpa citra). Admin dapat memasang layanan peta sendiri di Setelan ▸ Peta Dasar.</p>' : '');
+    '';
 
   if (typeof L === 'undefined') { $('#peta').innerHTML = '<div class="kosong">Pustaka peta gagal dimuat.</div>'; return; }
   var peta = L.map('peta', { zoomControl: true, attributionControl: true, maxZoom: 22 });
   P.peta = peta;
-  P.dasar = pasangPetaDasar(peta, $('#peta'));
+  P.dasar = null; gantiPetaDasar(petaDasarAktif(), true);
   peta.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   gambarFotoUdara(); gambarInfra(); gambarLapisanPengguna(); gambarBlok();
   if (P.batas && P.batas.isValid()) { peta.fitBounds(P.batas, { padding: [20, 20] }); P.dipusatkan = true; }
@@ -4537,6 +4646,18 @@ function renderPeta(isi) {
 
   $('#pilTema').onchange = function () { S.pref.tematik = this.value; S.pref.sorot = ''; simpanLokal(KUNCI_PREF, S.pref); gambarBlok(); };
   $('#pilLompat').onchange = function () { var id = this.value; this.value = ''; if (id) fokusBlok(id); };
+  $('#tblDasar').onclick = function (e) {
+    e.stopPropagation();
+    var el = $('#pilihDasar'), buka = el.hidden;
+    el.hidden = !buka; this.setAttribute('aria-expanded', buka);
+    if (buka) renderPilihDasar();
+  };
+  $('#pilihDasar').onclick = function (e) {
+    var b = e.target.closest('[data-dasar]'); if (!b) return;
+    gantiPetaDasar(b.getAttribute('data-dasar'));
+    this.hidden = true; $('#tblDasar').setAttribute('aria-expanded', 'false');
+  };
+  peta.on('click movestart', function () { var el = $('#pilihDasar'); if (el && !el.hidden) { el.hidden = true; $('#tblDasar').setAttribute('aria-expanded', 'false'); } });
   $('#tblPenuh').onclick = function () { alihPetaPenuh(); };
   $('#tblPusat').onclick = function () { if (P.batas && P.batas.isValid()) P.peta.fitBounds(P.batas, { padding: [20, 20] }); else toast('Belum ada blok berpoligon'); };
   $('#tblGps').onclick = lokasiSaya;
@@ -6399,6 +6520,8 @@ function langkahBulat(x) { var p = Math.pow(10, Math.floor(Math.log10(x))), m = 
 function renderCetak(isi) {
   var t = S.data.setelan.tataLetak || {}, h = S.data.setelan.header || {};
   var o = S._cetak || { judul: 'PETA PRIORITAS REPLANTING', subjudul: [S.saring.perusahaan, S.saring.estate, S.saring.divisi].filter(Boolean).join(' · ') || (h.subjudul || ''), tematik: S.pref.tematik || 'prioritas', kertas: 'A3L', label: true, infra: true, tabel: true };
+  if (!o.legenda) o.legenda = legendaAwal();
+  if (o.latar === 'dasar') o.latar = 'dasar:kustom';
   S._cetak = o;
   isi.innerHTML = '<div class="kisi" style="grid-template-columns:minmax(260px,320px) 1fr;align-items:start" id="ctKisi">' +
     '<div class="kartu"><h2>Tata letak</h2>' +
@@ -6412,9 +6535,10 @@ function renderCetak(isi) {
     bentukRuas({ k: 'ctInstansi', label: 'Instansi / perusahaan' }, t.instansi) + bentukRuas({ k: 'ctPenyusun', label: 'Disusun oleh' }, t.penyusun || S.data.saya.nama) + bentukRuas({ k: 'ctPemeriksa', label: 'Diperiksa oleh' }, t.pemeriksa) +
     bentukRuas({ k: 'ctNomor', label: 'Nomor lembar' }, t.nomorLembar) + bentukRuas({ k: 'ctSumber', label: 'Sumber data', t: 'area' }, t.sumberData || 'Basis data SawitGIS; poligon blok hasil pengukuran/digitasi') +
     (bolehEdit() ? '<button class="tbl kecil" id="ctSimpanKet">Simpan keterangan sebagai bawaan</button>' : '') + '</details>' +
-    '<div class="baris" style="margin-top:12px"><button class="tbl utama" id="ctCetak">🖨 Cetak / simpan PDF</button><button class="tbl" id="ctSvg">Unduh SVG</button></div>' +
+    '<details open id="ctLegendaBagian"><summary class="kecil"><b>Legenda</b> (bisa diubah sebelum dicetak)</summary><div id="ctLegenda"></div></details>' +
+    '<div class="baris" style="margin-top:12px"><button class="tbl utama" id="ctPratinjauBesar">👁 Pratinjau</button><button class="tbl" id="ctCetak">🖨 Cetak / simpan PDF</button><button class="tbl" id="ctSvg">Unduh SVG</button></div>' +
     '<p class="kecil redup">Pada dialog cetak pilih ukuran kertas yang sama, margin "Tidak ada"/minimum, dan skala 100%. Pilih "Simpan sebagai PDF" untuk berkas PDF.</p></div>' +
-    '<div class="kartu" style="overflow:auto"><div id="ctPratinjau"></div></div></div>';
+    '<div class="kartu ct-pratinjau" style="overflow:auto"><div class="baris antara" style="margin-bottom:6px"><h2 style="margin:0">Pratinjau</h2><span class="kecil redup">Berubah otomatis · ketuk lembar untuk memperbesar</span></div><div id="ctPratinjau" style="cursor:zoom-in"></div></div></div>';
   if (window.innerWidth < 760) $('#ctKisi').style.gridTemplateColumns = '1fr';
   function baca() {
     o.judul = $('#f_ctJudul').value; o.subjudul = $('#f_ctSub').value; o.tematik = $('#f_ctTema').value; o.kertas = $('#f_ctKertas').value;
@@ -6422,18 +6546,37 @@ function renderCetak(isi) {
     o.latar = $('#f_ctLatar').value; o.ubin = latarSah(o.latar);
     if ($('#f_ctUbinOpasitas')) { var vo = Number($('#f_ctUbinOpasitas').value); o.ubinOpasitas = isFinite(vo) && $('#f_ctUbinOpasitas').value !== '' ? Math.min(100, Math.max(0, vo)) : 55; }
     o.ket = { instansi: $('#f_ctInstansi').value, penyusun: $('#f_ctPenyusun').value, pemeriksa: $('#f_ctPemeriksa').value, nomorLembar: $('#f_ctNomor').value, sumberData: $('#f_ctSumber').value };
+    if (!o._legendaUlang) bacaEditorLegenda(o);
   }
+  var temaEditor = null;
   function gambar() {
     baca();
-    $('#ctPratinjau').innerHTML = svgLembarPeta(o, gambar) + (o.ubin && U.sibuk ? '<p class="kecil redup">Mengambil latar peta…</p>' : '');
+    if (temaEditor !== o.tematik + '|' + o.infra || o._legendaUlang) { temaEditor = o.tematik + '|' + o.infra; o._legendaUlang = false; renderEditorLegenda(o); }
+    var svg = svgLembarPeta(o, gambar), tunggu = o.ubin && U.sibuk ? '<p class="kecil redup">Mengambil latar peta…</p>' : '';
+    $('#ctPratinjau').innerHTML = svg + tunggu;
+    var pv = $('#pvLembar'); if (pv) { pv.innerHTML = svg; $('#pvTunggu').innerHTML = tunggu; }
   }
   var jeda;
   isi.oninput = function () { clearTimeout(jeda); jeda = setTimeout(gambar, 250); };
   isi.onchange = gambar;
   gambar();
   $('#ctCetak').onclick = function () { gambar(); cetakLembar($('#ctPratinjau').innerHTML, o.kertas); };
+  $('#ctPratinjauBesar').onclick = $('#ctPratinjau').onclick = function () { gambar(); bukaPratinjauCetak(o, gambar); };
+  $('#ctLegenda').onclick = function (e) {
+    var t = e.target.closest('[data-lg-aksi]'); if (!t) return;
+    var a = t.getAttribute('data-lg-aksi'), L = o.legenda;
+    if (a === 'tambah') { bacaEditorLegenda(o); if (L.tambahan.length >= 10) return toast('Maksimal 10 item tambahan', true); L.tambahan.push({ s: 'kotak', w: '#1D5FA8', l: '' }); }
+    else if (a === 'hapus') { bacaEditorLegenda(o); L.tambahan.splice(Number(t.getAttribute('data-i')), 1); }
+    else if (a === 'reset') { o.legenda = legendaAwal(true); }
+    else if (a === 'simpan') {
+      bacaEditorLegenda(o);
+      return api('setelan_simpan', { kunci: 'tataLetak', nilai: Object.assign({}, S.data.setelan.tataLetak || {}, { legenda: legendaUntukDisimpan(o.legenda) }) })
+        .then(function (v) { S.data.setelan.tataLetak = v; simpanCache(); toast('Legenda disimpan sebagai bawaan organisasi'); }).catch(galatKeToast);
+    }
+    o._legendaUlang = true; gambar();
+  };
   $('#ctSvg').onclick = function () { gambar(); unduh('peta-' + o.tematik + '-' + tglBerkas() + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + $('#ctPratinjau').innerHTML, 'image/svg+xml'); };
-  if ($('#ctSimpanKet')) $('#ctSimpanKet').onclick = function () { baca(); api('setelan_simpan', { kunci: 'tataLetak', nilai: o.ket }).then(function (v) { S.data.setelan.tataLetak = v; simpanCache(); toast('Keterangan lembar tersimpan'); }).catch(galatKeToast); };
+  if ($('#ctSimpanKet')) $('#ctSimpanKet').onclick = function () { baca(); api('setelan_simpan', { kunci: 'tataLetak', nilai: Object.assign({}, o.ket, { legenda: (S.data.setelan.tataLetak || {}).legenda || null }) }).then(function (v) { S.data.setelan.tataLetak = v; simpanCache(); toast('Keterangan lembar tersimpan'); }).catch(galatKeToast); };
 }
 
 /* Ukuran halaman dan lembar ditulis dalam mm yang sama persis dengan viewBox SVG.
@@ -6468,20 +6611,22 @@ function cetakLembar(svg, kertas) {
 var U = { kunci: '', url: '', sibuk: false, galat: '' };
 function opsiLatarCetak() {
   var o = [['', 'Tanpa latar (vektor saja)']];
-  if (adaPetaDasar()) o.push(['dasar', 'Peta dasar' + (S.data.setelan.peta.atribusi ? ': ' + S.data.setelan.peta.atribusi : '')]);
+  daftarPetaDasar().forEach(function (d) { if (d[0] !== 'kosong') o.push(['dasar:' + d[0], 'Peta dasar: ' + d[1]]); });
   if (typeof daftarFotoUdara === 'function') daftarFotoUdara().forEach(function (f) { if (fotoTersedia(f)) o.push(['pm:' + f.id, 'Foto udara: ' + f.nama + (f.lokal ? ' (tersimpan di perangkat)' : ' (daring)')]); });
   return o;
 }
 function latarSah(v) { return !!v && opsiLatarCetak().some(function (x) { return x[0] === v; }); }
+function kodeDasarLatar(v) { return v === 'dasar' ? 'kustom' : String(v || '').indexOf('dasar:') === 0 ? String(v).slice(6) : ''; }
 function kunciSumberLatar(v) {
-  if (v === 'dasar') { var c = S.data.setelan.peta || {}; return [c.jenis, c.url, c.lapis || ''].join('|'); }
+  var kd = kodeDasarLatar(v);
+  if (kd) { var c = cfgPetaDasar(kd) || {}; return [kd, c.jenis, c.url, c.lapis || ''].join('|'); }
   var f = cariFotoUdara(String(v).slice(3)); return f ? (f.id + '|' + (f.lokal ? 'L' + f.lokal.disimpan : f.url)) : v;
 }
 function atribusiLatar(v) {
-  if (v === 'dasar') { var a = (S.data.setelan.peta || {}).atribusi; return a ? 'Peta dasar: ' + a : ''; }
+  var kd = kodeDasarLatar(v);
+  if (kd) { var c = cfgPetaDasar(kd); return c && c.atribusiTeks ? 'Peta dasar: ' + c.atribusiTeks : ''; }
   var f = cariFotoUdara(String(v || '').slice(3)); return f ? 'Foto udara: ' + (f.atribusi || f.nama) : '';
 }
-function adaPetaDasar() { var c = S.data.setelan.peta || {}; return !!(c.url && (c.jenis === 'xyz' || c.jenis === 'wms')); }
 function ubinXY(la, lo, z) { var n = Math.pow(2, z), r = la * Math.PI / 180; return [(lo + 180) / 360 * n, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n]; }
 function xyKeLatLng(x, y, z) { var n = Math.pow(2, z), r = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))); return [r * 180 / Math.PI, x / n * 360 - 180]; }
 function muatGambar(url) {
@@ -6494,7 +6639,7 @@ function muatGambar(url) {
   });
 }
 function siapkanUbinCetak(peta, proj, batas, kunci, latar, saatSelesai) {
-  var cfg = S.data.setelan.peta || {};
+  var cfg = cfgPetaDasar(kodeDasarLatar(latar)) || {};
   U.sibuk = true; U.galat = '';
   var pxPerMm = 8, lebarPx = Math.min(4200, Math.round(peta.w * pxPerMm)), tinggiPx = Math.round(peta.h * pxPerMm);
   var k = lebarPx / peta.w;
@@ -6558,7 +6703,7 @@ function siapkanUbinCetak(peta, proj, batas, kunci, latar, saatSelesai) {
   var lat0 = (batas.minLa + batas.maxLa) / 2;
   var mPerPx = ((batas.maxLo - batas.minLo) * 111320 * Math.cos(lat0 * Math.PI / 180)) / lebarPx;
   var z = 0;
-  while (z < (cfg.maksZoom || 19) && 156543.03392 * Math.cos(lat0 * Math.PI / 180) / Math.pow(2, z + 1) > mPerPx) z++;
+  while (z < (cfg.maksAsli || 19) && 156543.03392 * Math.cos(lat0 * Math.PI / 180) / Math.pow(2, z + 1) > mPerPx) z++;
   var a = ubinXY(batas.maxLa, batas.minLo, z), b = ubinXY(batas.minLa, batas.maxLo, z);
   var x0 = Math.floor(a[0]), x1 = Math.floor(b[0]), y0 = Math.floor(a[1]), y1 = Math.floor(b[1]);
   var jumlah = (x1 - x0 + 1) * (y1 - y0 + 1);
@@ -6638,7 +6783,7 @@ function svgLembarPeta(o, saatUbinSiap) {
     blok.forEach(function (x) {
       var k = kelasBlok(o.tematik, x.h, rencana); jumlah[k] = (jumlah[k] || 0) + 1;
       var d = x.pg.map(function (p, i) { var q = proj(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(2) + ' ' + q[1].toFixed(2); }).join('') + 'Z';
-      svg += '<path d="' + d + '" fill="' + warnaKelas(o.tematik, k) + '" fill-opacity="' + adaUbin + '" stroke="#222" stroke-width="' + (adaUbin < 0.7 ? 0.35 : 0.25) + '"/>';
+      svg += '<path d="' + d + '" fill="' + warnaKelasCetak(o, k) + '" fill-opacity="' + adaUbin + '" stroke="#222" stroke-width="' + (adaUbin < 0.7 ? 0.35 : 0.25) + '"/>';
     });
     if (o.label) {
       var ukuran = Math.max(1.6, Math.min(3.2, 1000 / skala * 6));
@@ -6667,15 +6812,29 @@ function svgLembarPeta(o, saatUbinSiap) {
     svg += '<text x="' + (x0 + 20) + '" y="' + (sy + 8.5) + '" font-size="2.2" fill="#444">Datum WGS84 · proyeksi ekuidistan lokal</text>';
     y += 20;
   }
-  svg += '<text x="' + x0 + '" y="' + y + '" font-size="3.2" font-weight="700">Legenda</text>'; y += 4.5;
-  kelasTematik(o.tematik).forEach(function (k) {
-    svg += '<rect x="' + x0 + '" y="' + (y - 2.6) + '" width="6" height="3.4" fill="' + k[3] + '" fill-opacity="0.75" stroke="#222" stroke-width="0.25"/><text x="' + (x0 + 8) + '" y="' + y + '" font-size="2.6">' + e(k[1]) + '</text><text x="' + (x0 + kol) + '" y="' + y + '" font-size="2.6" text-anchor="end">' + ((o._jumlah || {})[k[0]] || 0) + ' blok</text>';
+  var LG = o.legenda || legendaAwal();
+  svg += '<text x="' + x0 + '" y="' + y + '" font-size="3.2" font-weight="700">' + e(LG.judul || 'Legenda') + '</text>'; y += 4.5;
+  legendaKelas(o).forEach(function (k) {
+    if (!k.tampil || (LG.sembunyiKosong && !k.n)) return;
+    svg += '<rect x="' + x0 + '" y="' + (y - 2.6) + '" width="6" height="3.4" fill="' + k.warna + '" fill-opacity="0.75" stroke="#222" stroke-width="0.25"/><text x="' + (x0 + 8) + '" y="' + y + '" font-size="2.6">' + e(k.label) + '</text>' +
+      (LG.jumlah !== false ? '<text x="' + (x0 + kol) + '" y="' + y + '" font-size="2.6" text-anchor="end">' + k.n + ' blok</text>' : '');
     y += 4.4;
   });
   if (o.infra && (S.data.infra || []).length) {
-    var jenisAda = unik(S.data.infra.map(function (f) { return f.jenis; }));
-    jenisAda.forEach(function (j) { svg += '<line x1="' + x0 + '" y1="' + (y - 1) + '" x2="' + (x0 + 6) + '" y2="' + (y - 1) + '" stroke="' + (WARNA_INFRA[j] || '#555') + '" stroke-width="0.9"/><text x="' + (x0 + 8) + '" y="' + y + '" font-size="2.6">' + e(LABEL_INFRA[j] || j) + '</text>'; y += 4; });
+    unik(S.data.infra.map(function (f) { return f.jenis; })).forEach(function (j) {
+      var ov = (LG.infra || {})[j] || {};
+      if (ov.t === false) return;
+      svg += '<line x1="' + x0 + '" y1="' + (y - 1) + '" x2="' + (x0 + 6) + '" y2="' + (y - 1) + '" stroke="' + (WARNA_INFRA[j] || '#555') + '" stroke-width="0.9"/><text x="' + (x0 + 8) + '" y="' + y + '" font-size="2.6">' + e(ov.l || LABEL_INFRA[j] || j) + '</text>'; y += 4;
+    });
   }
+  (LG.tambahan || []).forEach(function (t) {
+    if (!t.l) return;
+    if (t.s === 'garis') svg += '<line x1="' + x0 + '" y1="' + (y - 1) + '" x2="' + (x0 + 6) + '" y2="' + (y - 1) + '" stroke="' + t.w + '" stroke-width="0.9"/>';
+    else if (t.s === 'titik') svg += '<circle cx="' + (x0 + 3) + '" cy="' + (y - 1) + '" r="1.3" fill="' + t.w + '" stroke="#222" stroke-width="0.25"/>';
+    else if (t.s === 'arsir') svg += '<rect x="' + x0 + '" y="' + (y - 2.6) + '" width="6" height="3.4" fill="' + t.w + '" fill-opacity="0.15" stroke="' + t.w + '" stroke-width="0.4" stroke-dasharray="1.5 1"/>';
+    else svg += '<rect x="' + x0 + '" y="' + (y - 2.6) + '" width="6" height="3.4" fill="' + t.w + '" fill-opacity="0.75" stroke="#222" stroke-width="0.25"/>';
+    svg += '<text x="' + (x0 + 8) + '" y="' + y + '" font-size="2.6">' + e(t.l) + '</text>'; y += 4.4;
+  });
   // Kolom kedua (potret) atau lanjut ke bawah
   if (potret) { x0 = px + pw / 2 + 2; y = py + 9; }
   else y += 3;
@@ -6706,6 +6865,108 @@ function svgLembarPeta(o, saatUbinSiap) {
   if (MODE === 'demo') svg += DEMO.tandaAirSvg(W, H);
   svg += '</svg>';
   return svg;
+}
+
+/* ---------- Legenda cetak yang bisa diubah ----------
+ * {judul, jumlah, sembunyiKosong, kelas: {tema: {kode: {l, w, t}}}, infra: {jenis: {l, t}}, tambahan: [{s, w, l}]}
+ * Warna kelas yang diubah juga mewarnai blok di lembar cetak, agar legenda dan peta selalu cocok. */
+function legendaAwal(abaikanOrg) {
+  var org = !abaikanOrg && S.data.setelan.tataLetak && S.data.setelan.tataLetak.legenda;
+  var L = org ? JSON.parse(JSON.stringify(org)) : {};
+  return { judul: L.judul || 'Legenda', jumlah: L.jumlah !== false, sembunyiKosong: !!L.sembunyiKosong, kelas: L.kelas || {}, infra: L.infra || {}, tambahan: L.tambahan || [] };
+}
+function legendaUntukDisimpan(L) { return { judul: L.judul, jumlah: L.jumlah, sembunyiKosong: L.sembunyiKosong, kelas: L.kelas, infra: L.infra, tambahan: L.tambahan.filter(function (t) { return t.l; }) }; }
+function warnaKelasCetak(o, kode) {
+  var ov = ((o.legenda || {}).kelas || {})[o.tematik] || {};
+  return (ov[kode] && ov[kode].w) || warnaKelas(o.tematik, kode);
+}
+function legendaKelas(o) {
+  var ov = ((o.legenda || {}).kelas || {})[o.tematik] || {}, n = o._jumlah || {};
+  return kelasTematik(o.tematik).map(function (k) {
+    var x = ov[k[0]] || {};
+    return { kode: k[0], labelAsli: k[1], label: x.l || k[1], warna: x.w || k[3], warnaAsli: k[3], tampil: x.t !== false, n: n[k[0]] || 0 };
+  });
+}
+function renderEditorLegenda(o) {
+  var el = $('#ctLegenda'); if (!el) return;
+  var L = o.legenda, tema = (TEMATIK.filter(function (t) { return t[0] === o.tematik; })[0] || [0, ''])[1];
+  var infra = o.infra ? unik((S.data.infra || []).map(function (f) { return f.jenis; })) : [];
+  el.setAttribute('data-tema', o.tematik);
+  el.innerHTML = bentukRuas({ k: 'lgJudul', label: 'Judul legenda' }, L.judul) +
+    '<label class="cek"><input type="checkbox" id="lgJumlah"' + (L.jumlah !== false ? ' checked' : '') + '> Tampilkan jumlah blok</label>' +
+    '<label class="cek"><input type="checkbox" id="lgKosong"' + (L.sembunyiKosong ? ' checked' : '') + '> Sembunyikan kelas tanpa blok</label>' +
+    '<div class="kecil" style="font-weight:700;margin:8px 0 4px">Kelas: ' + esc(tema) + '</div>' +
+    legendaKelas(o).map(function (k) {
+      return '<div class="lg-baris"><input type="checkbox" data-lg-t="' + esc(k.kode) + '"' + (k.tampil ? ' checked' : '') + ' aria-label="Tampilkan ' + esc(k.labelAsli) + '" title="Tampilkan di legenda">' +
+        '<input type="color" data-lg-w="' + esc(k.kode) + '" value="' + esc(k.warna) + '" aria-label="Warna ' + esc(k.labelAsli) + '" title="Warna (juga warna blok di lembar)">' +
+        '<input type="text" data-lg-l="' + esc(k.kode) + '" value="' + esc(k.label) + '" maxlength="60" aria-label="Teks ' + esc(k.labelAsli) + '"></div>';
+    }).join('') +
+    (infra.length ? '<div class="kecil" style="font-weight:700;margin:8px 0 4px">Infrastruktur</div>' + infra.map(function (j) {
+      var x = (L.infra || {})[j] || {};
+      return '<div class="lg-baris"><input type="checkbox" data-lgi-t="' + esc(j) + '"' + (x.t !== false ? ' checked' : '') + ' aria-label="Tampilkan ' + esc(j) + '"><span class="lg-garis" style="background:' + (WARNA_INFRA[j] || '#555') + '"></span>' +
+        '<input type="text" data-lgi-l="' + esc(j) + '" value="' + esc(x.l || LABEL_INFRA[j] || j) + '" maxlength="60" aria-label="Teks ' + esc(j) + '"></div>';
+    }).join('') : '') +
+    '<div class="kecil" style="font-weight:700;margin:8px 0 4px">Item tambahan</div>' +
+    (L.tambahan.length ? L.tambahan.map(function (t, i) {
+      return '<div class="lg-baris"><select data-lgx-s="' + i + '" aria-label="Simbol">' + [['kotak', '■ Kotak'], ['arsir', '▨ Area putus'], ['garis', '― Garis'], ['titik', '● Titik']].map(function (x) { return '<option value="' + x[0] + '"' + (t.s === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
+        '<input type="color" data-lgx-w="' + i + '" value="' + esc(t.w) + '" aria-label="Warna item"><input type="text" data-lgx-l="' + i + '" value="' + esc(t.l) + '" maxlength="60" placeholder="mis. Batas HGU" aria-label="Teks item">' +
+        '<button class="tbl kecil" data-lg-aksi="hapus" data-i="' + i + '" aria-label="Hapus item">✕</button></div>';
+    }).join('') : '<p class="kecil redup" style="margin:0 0 4px">Untuk simbol yang tidak otomatis, mis. batas HGU atau titik kantor.</p>') +
+    '<div class="baris" style="margin-top:6px"><button class="tbl kecil" data-lg-aksi="tambah">+ Tambah item</button><button class="tbl kecil" data-lg-aksi="reset">Kembalikan bawaan</button>' +
+    (bolehEdit() ? '<button class="tbl kecil" data-lg-aksi="simpan">Simpan sebagai bawaan</button>' : '') + '</div>';
+}
+function bacaEditorLegenda(o) {
+  var L = o.legenda, el = $('#ctLegenda'); if (!el || !$('#f_lgJudul')) return;
+  L.judul = $('#f_lgJudul').value.slice(0, 40); L.jumlah = $('#lgJumlah').checked; L.sembunyiKosong = $('#lgKosong').checked;
+  var tema = el.getAttribute('data-tema') || o.tematik, kl = L.kelas[tema] = {};
+  legendaKelas(Object.assign({}, o, { tematik: tema, legenda: { kelas: {} } })).forEach(function (k) {
+    var t = el.querySelector('[data-lg-t="' + k.kode + '"]'), w = el.querySelector('[data-lg-w="' + k.kode + '"]'), l = el.querySelector('[data-lg-l="' + k.kode + '"]');
+    if (!t) return;
+    var x = {};
+    if (!t.checked) x.t = false;
+    if (w.value.toLowerCase() !== k.warnaAsli.toLowerCase()) x.w = w.value;
+    if (l.value.trim() && l.value.trim() !== k.labelAsli) x.l = l.value.trim().slice(0, 60);
+    if (Object.keys(x).length) kl[k.kode] = x;
+  });
+  if (!Object.keys(kl).length) delete L.kelas[tema];
+  $$('[data-lgi-t]').forEach(function (c) {
+    var j = c.getAttribute('data-lgi-t'), l = el.querySelector('[data-lgi-l="' + j + '"]').value.trim(), x = {};
+    if (!c.checked) x.t = false;
+    if (l && l !== (LABEL_INFRA[j] || j)) x.l = l.slice(0, 60);
+    if (Object.keys(x).length) L.infra[j] = x; else delete L.infra[j];
+  });
+  L.tambahan = L.tambahan.map(function (t, i) {
+    var sEl = el.querySelector('[data-lgx-s="' + i + '"]');
+    return sEl ? { s: sEl.value, w: el.querySelector('[data-lgx-w="' + i + '"]').value, l: el.querySelector('[data-lgx-l="' + i + '"]').value.slice(0, 60) } : t;
+  });
+}
+
+/* ---------- Pratinjau lembar penuh sebelum mencetak ---------- */
+function bukaPratinjauCetak(o, gambarUlang) {
+  var K = KERTAS[o.kertas] || KERTAS.A3L, zoom = 'pas';
+  bukaModal('Pratinjau · ' + K[2], '<div id="pvTunggu"></div><div class="pv-wadah" id="pvWadah"><div id="pvLembar" class="pv-lembar">' + $('#ctPratinjau').querySelector('svg').outerHTML + '</div></div>' +
+    '<p class="kecil redup" style="margin:6px 0 0">Tampilan ini sama dengan yang dicetak. "Ukuran asli" menampilkan lembar seukuran kertas ' + K[0] + ' × ' + K[1] + ' mm.</p>',
+    { kelas: 'penuh', tanpaFokus: true, kaki: '<div class="baris" style="margin-right:auto"><button class="tbl kecil" data-pv="kecil" aria-label="Perkecil">−</button><button class="tbl kecil" data-pv="pas">Pas layar</button><button class="tbl kecil" data-pv="asli">Ukuran asli</button><button class="tbl kecil" data-pv="besar" aria-label="Perbesar">+</button></div>' +
+      '<button class="tbl" id="pvUbah">Ubah lagi</button><button class="tbl" id="pvSvg">Unduh SVG</button><button class="tbl utama" id="pvCetak">🖨 Cetak / simpan PDF</button>' });
+  var lebarPx = function () { return $('#pvWadah').clientWidth - 2; };
+  var skala = 1;
+  function terap() {
+    var el = $('#pvLembar'); if (!el) return;
+    if (zoom === 'pas') { var w = $('#pvWadah'), rasio = K[1] / K[0], lebar = Math.min(w.clientWidth - 26, (w.clientHeight - 26) / rasio); el.style.width = Math.max(200, lebar) + 'px'; }
+    else if (zoom === 'asli') el.style.width = K[0] + 'mm';
+    else el.style.width = Math.round(lebarPx() * skala) + 'px';
+  }
+  $('#tirai').querySelector('.modal-kaki').onclick = function (e) {
+    var b = e.target.closest('[data-pv]'); if (!b) return;
+    var a = b.getAttribute('data-pv');
+    if (a === 'pas' || a === 'asli') zoom = a;
+    else { if (zoom !== 'bebas') skala = $('#pvLembar').offsetWidth / lebarPx(); zoom = 'bebas'; skala = Math.max(0.3, Math.min(6, skala * (a === 'besar' ? 1.4 : 1 / 1.4))); }
+    terap();
+  };
+  $('#pvUbah').onclick = function () { tutupModal(); };
+  $('#pvSvg').onclick = function () { $('#ctSvg').click(); };
+  $('#pvCetak').onclick = function () { _modalSelesai = null; tutupModal(); setTimeout(function () { $('#ctCetak').click(); }, 80); };
+  setTimeout(terap, 0);
 }
 
 /* ================= 11-setelan.js : setelan, pengguna, lisensi, tentang ================= */
@@ -6808,20 +7069,42 @@ function urlUbinUji(cfg) {
   return cfg.url + (cfg.url.indexOf('?') < 0 ? '?' : '&') + 'SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=' + encodeURIComponent(cfg.lapis) + '&STYLES=&FORMAT=image/png&TRANSPARENT=true&SRS=EPSG:4326&WIDTH=256&HEIGHT=256&BBOX=' + [lng - d, lat - d, lng + d, lat + d].join(',');
 }
 function stPeta(el) {
-  var d = S._petaDraf || Object.assign({ jenis: 'kosong', url: '', lapis: '', atribusi: '', maksZoom: 19 }, S.data.setelan.peta);
+  var d = S._petaDraf || Object.assign({ jenis: 'kosong', url: '', lapis: '', atribusi: '', maksZoom: 19, nama: '', bawaan: '', tanpaInternet: false }, S.data.setelan.peta);
+  if (!d.bawaan) d.bawaan = d.url && d.jenis !== 'kosong' ? 'kustom' : 'osm';
   S._petaDraf = d;
+  var pilihan = [['osm', '🗺 OpenStreetMap', 'Jalan, permukiman, sungai. Gratis dengan atribusi; jangan dipakai untuk unduh massal.'],
+    ['satelit', '🛰 Citra satelit (Esri World Imagery)', 'Paling berguna untuk melihat tajuk & blok. Untuk penggunaan komersial skala besar, Esri meminta akun ArcGIS Location Platform (ada kuota gratis).'],
+    ['topo', '⛰ Topografi (OpenTopoMap)', 'Kontur & relief, berguna untuk lereng. Gratis dengan atribusi (CC-BY-SA), zoom maks 17.'],
+    ['kustom', '🏢 Layanan peta organisasi', d.jenis === 'kosong' ? 'Isi dulu di bagian bawah.' : (d.nama || d.url)],
+    ['kosong', '▦ Kisi polos', 'Tanpa internet. Selalu tersedia saat luring.']];
   el.innerHTML = '<div class="kartu"><h2>Peta dasar</h2>' +
-    '<p class="kecil">Aplikasi tidak membawa citra atau peta jalan pihak ketiga. Bawaannya kisi polos. Anda dapat memasang layanan yang Anda <b>berhak</b> pakai: langganan MapTiler/Mapbox dengan kunci Anda sendiri, peladen ubin kantor, GeoServer, atau WMS instansi. Pastikan syarat layanannya mengizinkan penggunaan ini, dan tulis atribusi persis sesuai permintaan penyedia.</p>' +
-    '<div class="subtab">' + [['kosong', 'Kisi polos'], ['xyz', 'Ubin XYZ'], ['wms', 'WMS']].map(function (j) { return '<button data-pjenis="' + j[0] + '" aria-pressed="' + (d.jenis === j[0]) + '">' + j[1] + '</button>'; }).join('') + '</div>' +
-    (d.jenis === 'kosong' ? '<p class="redup">Tanpa layanan luar. Berfungsi penuh saat luring.</p>' :
+    '<p class="kecil">Peta dasar tampil otomatis di tab Peta dan bisa diganti tiap pengguna lewat tombol 🗺 di peta. Di sini admin memilih yang tampil pertama untuk semua pengguna.</p>' +
+    '<div class="daftar-pilih">' + pilihan.map(function (p) {
+      var mati = (p[0] === 'kustom' && d.jenis === 'kosong') || (d.tanpaInternet && ['osm', 'satelit', 'topo'].indexOf(p[0]) >= 0);
+      return '<label class="cek"' + (mati ? ' style="opacity:.5"' : '') + '><input type="radio" name="pBawaan" value="' + p[0] + '"' + (d.bawaan === p[0] ? ' checked' : '') + (mati ? ' disabled' : '') + '><span><b>' + p[1] + '</b><br><span class="kecil redup">' + esc(p[2]) + '</span></span></label>';
+    }).join('') + '</div>' +
+    '<label class="cek" style="margin-top:6px"><input type="checkbox" id="pTanpaInternet"' + (d.tanpaInternet ? ' checked' : '') + '><span>Sembunyikan OpenStreetMap, citra satelit, dan topografi<br><span class="kecil redup">Untuk organisasi yang hanya boleh memakai layanan petanya sendiri atau tidak ingin aplikasi menghubungi penyedia peta luar.</span></span></label>' +
+    '<h3 style="margin-top:16px">Layanan peta organisasi (opsional)</h3>' +
+    '<p class="kecil">Untuk layanan yang Anda <b>berhak</b> pakai: langganan MapTiler/Mapbox dengan kunci Anda sendiri, peladen ubin kantor, GeoServer, atau WMS instansi. Tulis atribusi persis sesuai permintaan penyedia.</p>' +
+    '<div class="subtab">' + [['kosong', 'Tidak ada'], ['xyz', 'Ubin XYZ'], ['wms', 'WMS']].map(function (j) { return '<button data-pjenis="' + j[0] + '" aria-pressed="' + (d.jenis === j[0]) + '">' + j[1] + '</button>'; }).join('') + '</div>' +
+    (d.jenis === 'kosong' ? '' :
+      bentukRuas({ k: 'pNama', label: 'Nama yang tampil di pilihan peta', ph: 'mis. Foto udara 2025 kantor' }, d.nama) +
       bentukRuas({ k: 'pUrl', label: d.jenis === 'xyz' ? 'Templat URL (https, dengan {z} {x} {y})' : 'URL layanan WMS (https)', ph: d.jenis === 'xyz' ? 'https://peladen.contoh/ubin/{z}/{x}/{y}.png?key=KUNCI_ANDA' : 'https://peladen.contoh/geoserver/wms' }, d.url) +
       (d.jenis === 'wms' ? bentukRuas({ k: 'pLapis', label: 'Nama lapis (LAYERS)' }, d.lapis) : '') +
       bentukRuas({ k: 'pAtribusi', label: 'Atribusi (wajib)', ph: '© Penyedia peta' }, d.atribusi) + bentukRuas({ k: 'pZoom', label: 'Zoom maksimum', t: 'angka', min: 1, max: 22 }, d.maksZoom) +
-      '<div class="baris"><button class="tbl" id="pUji">Uji satu ubin</button><span id="pUjiHasil" class="kecil"></span></div><div id="pUjiGambar"></div>') +
-    '<p class="kecil redup">Kunci API di URL terlihat oleh semua pengguna aplikasi. Batasi kunci ke domain Anda di dasbor penyedia.</p>' +
-    '<div class="baris"><button class="tbl utama" id="pSimpan">Simpan</button><button class="tbl" id="pBatal">Batalkan perubahan</button></div></div>';
-  function bacaDraf() { if ($('#f_pUrl')) { d.url = $('#f_pUrl').value.trim(); d.atribusi = $('#f_pAtribusi').value.trim(); d.maksZoom = Number($('#f_pZoom').value) || 19; if ($('#f_pLapis')) d.lapis = $('#f_pLapis').value.trim(); } }
-  el.onclick = function (e) { var j = e.target.closest('[data-pjenis]'); if (j) { bacaDraf(); d.jenis = j.getAttribute('data-pjenis'); stPeta(el); } };
+      '<div class="baris"><button class="tbl" id="pUji">Uji satu ubin</button><span id="pUjiHasil" class="kecil"></span></div><div id="pUjiGambar"></div>' +
+      '<p class="kecil redup">Kunci API di URL terlihat oleh semua pengguna aplikasi. Batasi kunci ke domain Anda di dasbor penyedia.</p>') +
+    '<div class="baris" style="margin-top:10px"><button class="tbl utama" id="pSimpan">Simpan</button><button class="tbl" id="pBatal">Batalkan perubahan</button></div></div>';
+  function bacaDraf() {
+    var r = el.querySelector('input[name=pBawaan]:checked'); if (r) d.bawaan = r.value;
+    d.tanpaInternet = $('#pTanpaInternet').checked;
+    if ($('#f_pUrl')) { d.url = $('#f_pUrl').value.trim(); d.atribusi = $('#f_pAtribusi').value.trim(); d.maksZoom = Number($('#f_pZoom').value) || 19; d.nama = $('#f_pNama').value.trim(); if ($('#f_pLapis')) d.lapis = $('#f_pLapis').value.trim(); }
+  }
+  el.onclick = function (e) {
+    var j = e.target.closest('[data-pjenis]');
+    if (j) { bacaDraf(); d.jenis = j.getAttribute('data-pjenis'); if (d.jenis === 'kosong' && d.bawaan === 'kustom') d.bawaan = 'osm'; stPeta(el); }
+  };
+  $('#pTanpaInternet').onchange = function () { bacaDraf(); if (d.tanpaInternet && ['osm', 'satelit', 'topo'].indexOf(d.bawaan) >= 0) d.bawaan = d.jenis === 'kosong' ? 'kosong' : 'kustom'; stPeta(el); };
   if ($('#pUji')) $('#pUji').onclick = function () {
     bacaDraf();
     if (!/^https:\/\//.test(d.url)) return toast('URL harus diawali https://', true);
@@ -6834,7 +7117,9 @@ function stPeta(el) {
   $('#pBatal').onclick = function () { S._petaDraf = null; stPeta(el); };
   $('#pSimpan').onclick = function () {
     bacaDraf();
-    api('setelan_simpan', { kunci: 'peta', nilai: d }).then(function (v) { S.data.setelan.peta = v; S._petaDraf = null; simpanCache(); toast('Peta dasar tersimpan'); stPeta(el); }).catch(galatKeToast);
+    api('setelan_simpan', { kunci: 'peta', nilai: d }).then(function (v) {
+      S.data.setelan.peta = v; S._petaDraf = null; delete S.pref.petaDasar; simpanLokal(KUNCI_PREF, S.pref); simpanCache(); toast('Peta dasar tersimpan'); stPeta(el);
+    }).catch(galatKeToast);
   };
 }
 
@@ -6973,7 +7258,7 @@ function stTentang(el) {
   else isi.innerHTML = '<h2>Komponen sumber terbuka</h2><p><b>Leaflet ' + esc(typeof L !== 'undefined' ? L.version : '') + '</b>, lisensi BSD 2-Clause, tertanam di aplikasi.</p><pre style="white-space:pre-wrap;font-size:12px;background:var(--muka-2);padding:10px;border-radius:8px">' + esc(typeof LISENSI_LEAFLET !== 'undefined' ? LISENSI_LEAFLET : '') + '</pre>' +
     '<p><b>PMTiles 4.5.0</b> (Protomaps), lisensi BSD 3-Clause, tertanam di aplikasi untuk membaca foto udara.</p><pre style="white-space:pre-wrap;font-size:12px;background:var(--muka-2);padding:10px;border-radius:8px">' + esc(typeof LISENSI_PMTILES !== 'undefined' ? LISENSI_PMTILES : '') + '</pre>' +
     (MODE === 'supa' ? '<p><b>supabase-js 2.119.2</b> (Supabase), lisensi MIT, untuk login dan akses database. Naskah lisensinya ada di berkas <code>LICENSE-supabase.txt</code> di folder aplikasi.</p>' : '') +
-    '<p class="kecil">Tidak ada fon, ikon, citra, atau ubin peta pihak ketiga yang dimuat dari internet oleh aplikasi ini. Fon memakai fon sistem perangkat; ikon memakai emoji perangkat. Peta dasar hanya dimuat dari layanan yang dipasang admin sendiri.</p>';
+    '<p class="kecil">Tidak ada fon atau ikon pihak ketiga yang dimuat dari internet: fon memakai fon sistem perangkat, ikon memakai emoji perangkat. Peta dasar dimuat langsung dari penyedianya saat dipilih: <b>OpenStreetMap</b> (data © kontributor OpenStreetMap, ODbL; ubin mengikuti Tile Usage Policy OSMF), <b>Esri World Imagery</b> (syarat penggunaan Esri), <b>OpenTopoMap</b> (CC-BY-SA), atau layanan yang dipasang admin. Atribusinya tampil di pojok peta dan ikut tercetak. Admin dapat menyembunyikan ketiganya di Setelan ▸ Peta dasar.</p>';
 }
 var NASKAH_CATATAN_HUKUM = '<p class="kecil catatan-kendala">Naskah ini templat umum yang disusun bukan oleh advokat dan bukan nasihat hukum. Penyedia wajib melengkapi dan menyesuaikannya sebelum dipakai dalam perjanjian.</p>';
 var NASKAH_SYARAT = '<h2>Syarat & ketentuan penggunaan</h2>' + NASKAH_CATATAN_HUKUM +
@@ -6981,13 +7266,13 @@ var NASKAH_SYARAT = '<h2>Syarat & ketentuan penggunaan</h2>' + NASKAH_CATATAN_HU
   '<h3>2. Data</h3><p>Data disimpan di Google Spreadsheet milik pelanggan. Pelanggan bertanggung jawab atas kebenaran data, cadangan (salinan) Spreadsheet, dan pengaturan siapa yang memiliki akses ke berkas tersebut di Google Drive.</p>' +
   '<h3>3. Akun</h3><p>Setiap pengguna memakai akun sendiri. Dilarang berbagi PIN. Admin pelanggan bertanggung jawab menambah, menonaktifkan, dan mengatur peran pengguna.</p>' +
   '<h3>4. Lisensi</h3><p>Hak pakai diberikan sesuai paket dan masa berlaku kode lisensi untuk satu Spreadsheet. Dilarang mengubah Lisensi.gs atau mekanisme verifikasi lisensi, menyebarluaskan kode sumber, atau menjual ulang tanpa izin tertulis. Saat lisensi berakhir, aplikasi masuk mode pembaca dan data pelanggan tidak dihapus.</p>' +
-  '<h3>5. Layanan pihak ketiga</h3><p>Aplikasi berjalan di atas layanan Google (Apps Script, Sheets) yang tunduk pada syarat Google. Peta dasar atau lapisan dari penyedia lain yang dipasang admin tunduk pada syarat penyedia tersebut; pelanggan bertanggung jawab memastikan haknya.</p>' +
+  '<h3>5. Layanan pihak ketiga</h3><p>Aplikasi berjalan di atas layanan Google (Apps Script, Sheets) yang tunduk pada syarat Google. Peta dasar OpenStreetMap, Esri World Imagery, dan OpenTopoMap, serta peta dasar atau lapisan lain yang dipasang admin, tunduk pada syarat penyedia masing-masing; pelanggan bertanggung jawab memastikan penggunaannya (termasuk pencetakan dan penggunaan komersial skala besar) diizinkan.</p>' +
   '<h3>6. Batas tanggung jawab</h3><p>[ISI oleh penyedia: batas tanggung jawab, garansi, dukungan, dan penyelesaian sengketa sesuai perjanjian.]</p>';
 var NASKAH_PRIVASI = '<h2>Pemberitahuan privasi</h2>' + NASKAH_CATATAN_HUKUM +
   '<p>Disusun mengacu pada Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>' +
   '<h3>Pengendali data</h3><p>Pengendali data adalah <b>organisasi pemilik Spreadsheet</b> tempat aplikasi ini dipasang, bukan penyedia perangkat lunak. Penyedia tidak memiliki akses ke Spreadsheet pelanggan kecuali diberi akses secara terpisah.</p>' +
   '<h3>Data pribadi yang diproses</h3><ul><li>Pengguna: surel, nama, jabatan, departemen, foto profil (opsional), waktu masuk terakhir, catatan aktivitas (log).</li><li>Survei: nama surveyor, koordinat GPS saat survei (hanya bila tombol ditekan), foto lapangan.</li></ul><p>PIN tidak disimpan dalam bentuk asli, melainkan hash bergaram.</p>' +
-  '<h3>Ke mana data mengalir</h3><ul><li>Google (Apps Script & Sheets) sebagai tempat penyimpanan dan pemrosesan.</li><li>Penyedia peta dasar/lapisan yang dipasang admin: menerima alamat IP dan area peta yang dilihat.</li><li>Perangkat pengguna: salinan data untuk mode luring disimpan di peramban.</li></ul>' +
+  '<h3>Ke mana data mengalir</h3><ul><li>Google (Apps Script & Sheets) sebagai tempat penyimpanan dan pemrosesan.</li><li>Penyedia peta dasar (OpenStreetMap, Esri, OpenTopoMap, atau layanan yang dipasang admin): menerima alamat IP dan area peta yang sedang dilihat, karena ubin peta diambil langsung dari mereka. Data blok tidak dikirim.</li><li>Perangkat pengguna: salinan data untuk mode luring disimpan di peramban.</li></ul>' +
   '<h3>Yang tidak dilakukan aplikasi</h3><ul><li>Tidak mengirim data ke penyedia perangkat lunak.</li><li>Tidak memakai layanan analitik, iklan, atau pelacak.</li><li>Tidak melacak lokasi di latar belakang.</li></ul>' +
   '<h3>Perlu diketahui</h3><p>Siapa pun yang memiliki akses edit/lihat ke Spreadsheet di Google Drive dapat membaca seluruh data <b>tanpa melalui pemeriksaan peran aplikasi</b>. Batasi berbagi berkas hanya kepada admin.</p>' +
   '<h3>Hak subjek data</h3><p>Pengguna dapat meminta akses, perbaikan, atau penghapusan data pribadinya kepada admin organisasi: [ISI kontak pengendali data].</p>';

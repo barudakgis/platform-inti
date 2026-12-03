@@ -3,7 +3,7 @@
  *   config.js ikut dicadangkan agar aplikasi tetap tahu alamat Supabase saat dibuka tanpa sinyal.
  * - Supabase (data, login) dan domain lain (ubin peta, PMTiles): TIDAK disentuh. Data luring diurus aplikasi.
  */
-var CACHE_VERSION = 'rpl-v1.3.0';
+var CACHE_VERSION = 'rpl-v1.3.1';
 var CANGKANG = ['./', './index.html', './config.js', './supabase.js', './manifest.webmanifest', './ikon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
