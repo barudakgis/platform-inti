@@ -936,7 +936,7 @@ svg text{font-family:var(--fon)}
  * persis; jangan menyunting salinannya, sunting berkas ini lalu rakit ulang.
  * ===================================================================== */
 
-var MESIN_VERSI = '1.3.1';
+var MESIN_VERSI = '1.3.2';
 
 var KRITERIA = [
   { k: 'umur', label: 'Umur tanaman' },
@@ -1568,7 +1568,7 @@ window.SUPA = (function () {
  * persis; jangan menyunting salinannya, sunting berkas ini lalu rakit ulang.
  * ===================================================================== */
 
-var MESIN_VERSI = '1.3.1';
+var MESIN_VERSI = '1.3.2';
 
 var KRITERIA = [
   { k: 'umur', label: 'Umur tanaman' },
@@ -2047,7 +2047,7 @@ if (typeof module !== 'undefined' && module.exports) {
  * ===================================================================== */
 
 var APP_NAMA = 'SawitGIS Replanting';
-var APP_VERSI = '1.3.1';
+var APP_VERSI = '1.3.2';
 var SESI_HARI = 30;
 var MAKS_GAGAL = 5;
 var KUNCI_MENIT = 15;
@@ -3852,7 +3852,7 @@ var LISENSI_PMTILES = "BSD 3-Clause License\n\nCopyright 2021 Protomaps LLC\n\nR
 </script>
 <script>
 /* ================= 01-inti.js : keadaan, API, luring ================= */
-var VERSI_KLIEN = '1.3.1';
+var VERSI_KLIEN = '1.3.2';
 var MODE = window.DEMO ? 'demo' : window.SUPA ? 'supa' : (typeof google !== 'undefined' && google.script && google.script.run) ? 'gas' : 'pwa';
 /* Nama tempat data disimpan, untuk teks di layar */
 var NAMA_PENYIMPANAN = MODE === 'supa' ? 'database' : 'Spreadsheet';
@@ -4565,8 +4565,11 @@ var PETA_DASAR = {
     atribusi: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors', atribusiTeks: '© OpenStreetMap contributors' },
   satelit: { nama: 'Citra satelit', ikon: '🛰', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maksAsli: 18,
     atribusi: 'Citra © Esri, Maxar, Earthstar Geographics, GIS User Community', atribusiTeks: 'Citra © Esri, Maxar, Earthstar Geographics, GIS User Community' },
-  topo: { nama: 'Topografi', ikon: '⛰', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', maksAsli: 17,
-    atribusi: '© OpenStreetMap contributors, SRTM · gaya © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)', atribusiTeks: '© OpenStreetMap contributors, SRTM · gaya © OpenTopoMap (CC-BY-SA)' }
+  // OpenTopoMap tidak dipakai lagi: sejak 2026 peladennya hanya menyajikan zoom 0–13 (di atasnya ubin kosong).
+  // Esri World Topo Map: raster, satu peladen dengan citra satelit. maksAsli 16: di atasnya ubin diperbesar,
+  // karena di banyak daerah kebun Esri belum punya data rinci ("Map data not yet available").
+  topo: { nama: 'Topografi', ikon: '⛰', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', maksAsli: 16,
+    atribusi: 'Peta © Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors', atribusiTeks: 'Peta topografi © Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors' }
 };
 function cfgPetaOrg() { return (S.data && S.data.setelan.peta) || {}; }
 function adaPetaKustom() { var c = cfgPetaOrg(); return !!(c.url && (c.jenis === 'xyz' || c.jenis === 'wms')); }
@@ -7074,7 +7077,7 @@ function stPeta(el) {
   S._petaDraf = d;
   var pilihan = [['osm', '🗺 OpenStreetMap', 'Jalan, permukiman, sungai. Gratis dengan atribusi; jangan dipakai untuk unduh massal.'],
     ['satelit', '🛰 Citra satelit (Esri World Imagery)', 'Paling berguna untuk melihat tajuk & blok. Untuk penggunaan komersial skala besar, Esri meminta akun ArcGIS Location Platform (ada kuota gratis).'],
-    ['topo', '⛰ Topografi (OpenTopoMap)', 'Kontur & relief, berguna untuk lereng. Gratis dengan atribusi (CC-BY-SA), zoom maks 17.'],
+    ['topo', '⛰ Topografi (Esri World Topo Map)', 'Kontur, sungai, jalan, dan nama tempat; berguna untuk lereng. Syarat sama dengan citra satelit Esri. Di daerah terpencil detailnya berhenti di zoom 16 (diperbesar otomatis).'],
     ['kustom', '🏢 Layanan peta organisasi', d.jenis === 'kosong' ? 'Isi dulu di bagian bawah.' : (d.nama || d.url)],
     ['kosong', '▦ Kisi polos', 'Tanpa internet. Selalu tersedia saat luring.']];
   el.innerHTML = '<div class="kartu"><h2>Peta dasar</h2>' +
@@ -7258,7 +7261,7 @@ function stTentang(el) {
   else isi.innerHTML = '<h2>Komponen sumber terbuka</h2><p><b>Leaflet ' + esc(typeof L !== 'undefined' ? L.version : '') + '</b>, lisensi BSD 2-Clause, tertanam di aplikasi.</p><pre style="white-space:pre-wrap;font-size:12px;background:var(--muka-2);padding:10px;border-radius:8px">' + esc(typeof LISENSI_LEAFLET !== 'undefined' ? LISENSI_LEAFLET : '') + '</pre>' +
     '<p><b>PMTiles 4.5.0</b> (Protomaps), lisensi BSD 3-Clause, tertanam di aplikasi untuk membaca foto udara.</p><pre style="white-space:pre-wrap;font-size:12px;background:var(--muka-2);padding:10px;border-radius:8px">' + esc(typeof LISENSI_PMTILES !== 'undefined' ? LISENSI_PMTILES : '') + '</pre>' +
     (MODE === 'supa' ? '<p><b>supabase-js 2.119.2</b> (Supabase), lisensi MIT, untuk login dan akses database. Naskah lisensinya ada di berkas <code>LICENSE-supabase.txt</code> di folder aplikasi.</p>' : '') +
-    '<p class="kecil">Tidak ada fon atau ikon pihak ketiga yang dimuat dari internet: fon memakai fon sistem perangkat, ikon memakai emoji perangkat. Peta dasar dimuat langsung dari penyedianya saat dipilih: <b>OpenStreetMap</b> (data © kontributor OpenStreetMap, ODbL; ubin mengikuti Tile Usage Policy OSMF), <b>Esri World Imagery</b> (syarat penggunaan Esri), <b>OpenTopoMap</b> (CC-BY-SA), atau layanan yang dipasang admin. Atribusinya tampil di pojok peta dan ikut tercetak. Admin dapat menyembunyikan ketiganya di Setelan ▸ Peta dasar.</p>';
+    '<p class="kecil">Tidak ada fon atau ikon pihak ketiga yang dimuat dari internet: fon memakai fon sistem perangkat, ikon memakai emoji perangkat. Peta dasar dimuat langsung dari penyedianya saat dipilih: <b>OpenStreetMap</b> (data © kontributor OpenStreetMap, ODbL; ubin mengikuti Tile Usage Policy OSMF), <b>Esri World Imagery</b> (syarat penggunaan Esri), <b>Esri World Topo Map</b> (syarat penggunaan Esri), atau layanan yang dipasang admin. Atribusinya tampil di pojok peta dan ikut tercetak. Admin dapat menyembunyikan ketiganya di Setelan ▸ Peta dasar.</p>';
 }
 var NASKAH_CATATAN_HUKUM = '<p class="kecil catatan-kendala">Naskah ini templat umum yang disusun bukan oleh advokat dan bukan nasihat hukum. Penyedia wajib melengkapi dan menyesuaikannya sebelum dipakai dalam perjanjian.</p>';
 var NASKAH_SYARAT = '<h2>Syarat & ketentuan penggunaan</h2>' + NASKAH_CATATAN_HUKUM +
@@ -7266,13 +7269,13 @@ var NASKAH_SYARAT = '<h2>Syarat & ketentuan penggunaan</h2>' + NASKAH_CATATAN_HU
   '<h3>2. Data</h3><p>Data disimpan di Google Spreadsheet milik pelanggan. Pelanggan bertanggung jawab atas kebenaran data, cadangan (salinan) Spreadsheet, dan pengaturan siapa yang memiliki akses ke berkas tersebut di Google Drive.</p>' +
   '<h3>3. Akun</h3><p>Setiap pengguna memakai akun sendiri. Dilarang berbagi PIN. Admin pelanggan bertanggung jawab menambah, menonaktifkan, dan mengatur peran pengguna.</p>' +
   '<h3>4. Lisensi</h3><p>Hak pakai diberikan sesuai paket dan masa berlaku kode lisensi untuk satu Spreadsheet. Dilarang mengubah Lisensi.gs atau mekanisme verifikasi lisensi, menyebarluaskan kode sumber, atau menjual ulang tanpa izin tertulis. Saat lisensi berakhir, aplikasi masuk mode pembaca dan data pelanggan tidak dihapus.</p>' +
-  '<h3>5. Layanan pihak ketiga</h3><p>Aplikasi berjalan di atas layanan Google (Apps Script, Sheets) yang tunduk pada syarat Google. Peta dasar OpenStreetMap, Esri World Imagery, dan OpenTopoMap, serta peta dasar atau lapisan lain yang dipasang admin, tunduk pada syarat penyedia masing-masing; pelanggan bertanggung jawab memastikan penggunaannya (termasuk pencetakan dan penggunaan komersial skala besar) diizinkan.</p>' +
+  '<h3>5. Layanan pihak ketiga</h3><p>Aplikasi berjalan di atas layanan Google (Apps Script, Sheets) yang tunduk pada syarat Google. Peta dasar OpenStreetMap, Esri World Imagery, dan Esri World Topo Map, serta peta dasar atau lapisan lain yang dipasang admin, tunduk pada syarat penyedia masing-masing; pelanggan bertanggung jawab memastikan penggunaannya (termasuk pencetakan dan penggunaan komersial skala besar) diizinkan.</p>' +
   '<h3>6. Batas tanggung jawab</h3><p>[ISI oleh penyedia: batas tanggung jawab, garansi, dukungan, dan penyelesaian sengketa sesuai perjanjian.]</p>';
 var NASKAH_PRIVASI = '<h2>Pemberitahuan privasi</h2>' + NASKAH_CATATAN_HUKUM +
   '<p>Disusun mengacu pada Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>' +
   '<h3>Pengendali data</h3><p>Pengendali data adalah <b>organisasi pemilik Spreadsheet</b> tempat aplikasi ini dipasang, bukan penyedia perangkat lunak. Penyedia tidak memiliki akses ke Spreadsheet pelanggan kecuali diberi akses secara terpisah.</p>' +
   '<h3>Data pribadi yang diproses</h3><ul><li>Pengguna: surel, nama, jabatan, departemen, foto profil (opsional), waktu masuk terakhir, catatan aktivitas (log).</li><li>Survei: nama surveyor, koordinat GPS saat survei (hanya bila tombol ditekan), foto lapangan.</li></ul><p>PIN tidak disimpan dalam bentuk asli, melainkan hash bergaram.</p>' +
-  '<h3>Ke mana data mengalir</h3><ul><li>Google (Apps Script & Sheets) sebagai tempat penyimpanan dan pemrosesan.</li><li>Penyedia peta dasar (OpenStreetMap, Esri, OpenTopoMap, atau layanan yang dipasang admin): menerima alamat IP dan area peta yang sedang dilihat, karena ubin peta diambil langsung dari mereka. Data blok tidak dikirim.</li><li>Perangkat pengguna: salinan data untuk mode luring disimpan di peramban.</li></ul>' +
+  '<h3>Ke mana data mengalir</h3><ul><li>Google (Apps Script & Sheets) sebagai tempat penyimpanan dan pemrosesan.</li><li>Penyedia peta dasar (OpenStreetMap, Esri, atau layanan yang dipasang admin): menerima alamat IP dan area peta yang sedang dilihat, karena ubin peta diambil langsung dari mereka. Data blok tidak dikirim.</li><li>Perangkat pengguna: salinan data untuk mode luring disimpan di peramban.</li></ul>' +
   '<h3>Yang tidak dilakukan aplikasi</h3><ul><li>Tidak mengirim data ke penyedia perangkat lunak.</li><li>Tidak memakai layanan analitik, iklan, atau pelacak.</li><li>Tidak melacak lokasi di latar belakang.</li></ul>' +
   '<h3>Perlu diketahui</h3><p>Siapa pun yang memiliki akses edit/lihat ke Spreadsheet di Google Drive dapat membaca seluruh data <b>tanpa melalui pemeriksaan peran aplikasi</b>. Batasi berbagi berkas hanya kepada admin.</p>' +
   '<h3>Hak subjek data</h3><p>Pengguna dapat meminta akses, perbaikan, atau penghapusan data pribadinya kepada admin organisasi: [ISI kontak pengendali data].</p>';
