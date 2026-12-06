@@ -1360,7 +1360,7 @@ function rasterSave_(u, p) {
   if (RASTER_TYPES.indexOf(p.rtype) < 0) throw new Error('Jenis raster tidak valid');
   if (!String(p.name || '').trim()) throw new Error('Nama raster wajib');
   if (p.tile_url && !/^https:\/\//.test(p.tile_url)) throw new Error('URL tile wajib https://');
-  if (p.tile_url && !/\{z\}/.test(p.tile_url) && !/service=wms/i.test(p.tile_url)) throw new Error('URL tile harus pola XYZ {z}/{x}/{y} atau WMS (service=WMS)');
+  if (p.tile_url && !/\{z\}/.test(p.tile_url) && !/service=wms/i.test(p.tile_url) && !/\.(pmtiles|tiff?|gtiff)(\?|#|$)/i.test(p.tile_url)) throw new Error('URL peta harus pola XYZ {z}/{x}/{y}, WMS (service=WMS), berkas .pmtiles, atau COG .tif');
   if (p.bounds) { var b = String(p.bounds).split(',').map(Number); if (b.length !== 4 || b.some(isNaN) || b[0] >= b[2] || b[1] >= b[3]) throw new Error('Bounds format: barat,selatan,timur,utara (derajat)'); }
   if (p.validated === 'Y' && (p.rtype === 'DTM' || p.rtype === 'DEM') && !(num_(p.rmse_v) > 0)) throw new Error('DTM/DEM tervalidasi wajib punya RMSE vertikal dari ICP tanah');
   var o = {}; ['estate_id', 'rtype', 'name', 'file_url', 'tile_url', 'bounds', 'resolution_cm', 'crs', 'acq_date', 'source', 'software', 'rmse_h', 'rmse_v', 'report_url', 'version', 'validated', 'notes'].forEach(function (k) { if (p[k] !== undefined) o[k] = p[k]; });

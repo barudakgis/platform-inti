@@ -6,7 +6,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 const isTile = u => /tile\.openstreetmap\.org|arcgisonline\.com|opentopomap\.org|\/\d+\/\d+\/\d+\.(png|jpe?g|webp)(\?|$)/.test(u);
 async function trim() { const c = await caches.open(TILES), k = await c.keys(); for (let i = 0; i < k.length - MAX_TILES; i++) await c.delete(k[i]); }
 self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET') return;
+  const r = e.request; if (r.method !== 'GET' || r.headers.has('range')) return; /* PMTiles/COG dibaca per bagian (Range) langsung dari server */
   const u = new URL(r.url);
   if (/supabase\.co$/.test(u.hostname)) return; // API & Auth Supabase tidak di-cache service worker
   if (isTile(r.url)) { e.respondWith(caches.open(TILES).then(async c => { const hit = await c.match(r); const net = fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) { c.put(r, res.clone()); trim(); } return res; }).catch(() => hit); return hit || net; })); return; }
