@@ -90,15 +90,15 @@ main{overflow:auto;position:relative}.view{padding:18px;max-width:1500px;margin:
 @media(max-width:860px){.pl{grid-template-columns:1fr;grid-template-rows:40vh 1fr}}
 .page{background:#fff;color:#111;box-shadow:0 6px 30px rgba(0,0,0,.35);position:relative;flex:none;font-family:Arial,Helvetica,sans-serif}
 .page .frame{position:absolute;inset:8mm;border:1.2mm solid #111;display:grid}
-.page .mapbox{position:relative;border-right:.6mm solid #111;overflow:hidden}.page .mapbox .map{inset:0}
+.page .mapbox{position:relative;border-right:.6mm solid #111;overflow:hidden;background:#fff}.page .mapin{position:absolute;inset:6mm;border:.3mm solid #111;overflow:hidden}.page .mapin .map{inset:0}
 .page .info{display:flex;flex-direction:column;min-width:0}.page .info>div{border-bottom:.4mm solid #111;padding:2.5mm 3mm}
 .page .ttl{font-weight:700;text-transform:uppercase;text-align:center;font-size:5.2mm;line-height:1.15}.page .sttl{text-align:center;font-size:3.2mm;margin-top:1mm}
 .page .lgd .lg{font-size:3mm;margin:1.1mm 0}.page .lgd .sw{width:7mm;height:4mm}.page .lgd .sw.line{height:0}.page .lgd .sw.pt{width:3mm;height:3mm}
 .page .meta{font-size:2.6mm}.page .meta td{padding:.3mm 1mm;vertical-align:top}.page .north{display:flex;justify-content:center}
-.page .tick{position:absolute;font-size:2.3mm;background:rgba(255,255,255,.85);padding:0 .6mm;z-index:500;white-space:nowrap}
+.page .tick{position:absolute;font-size:2.2mm;line-height:1;color:#111;white-space:nowrap;z-index:500;pointer-events:none}.page .tick.tm{background:#111;font-size:0}
 .page .sbar{display:flex;align-items:flex-end;justify-content:center;gap:0;margin-top:1mm}.page .sbar span{height:2mm;border:.3mm solid #111}
 @media print{body.printing>*:not(#printRoot){display:none!important}body.printing{background:#fff}body.printing #printRoot{position:static}body.printing .page{box-shadow:none;margin:0}#printRoot .stage{padding:0;background:#fff}}
-#printRoot{position:fixed;left:-10000px;top:0}
+#printRoot{position:fixed;left:-10000px;top:0}@media print{.page .leaflet-control-zoom{display:none}}
 .offline{background:var(--warn);color:#fff;text-align:center;font-size:12px;padding:3px}
 .dial{width:110px;height:110px;border-radius:50%;border:2px solid var(--bd);position:relative;cursor:pointer;touch-action:none}.dial i{position:absolute;left:50%;top:6px;bottom:50%;width:3px;background:var(--pri);transform-origin:50% 100%;margin-left:-1.5px;border-radius:3px}
 .steps{display:flex;gap:4px;flex-wrap:wrap}.steps .st{flex:1;min-width:90px;padding:7px;border-radius:8px;border:1px solid var(--bd);font-size:11.5px;text-align:center}.steps .st.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:var(--ok)}.steps .st.cur{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:var(--acc);font-weight:700}.steps .st.bad{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -1776,7 +1776,7 @@ function printLayout(src, o) {
     if (pm) { pm.remove(); pm = null; } stage.innerHTML = '';
     var ps = PAPER[C.paper], W = C.orient === 'L' ? ps[0] : ps[1], H = C.orient === 'L' ? ps[1] : ps[0], land = C.orient === 'L';
     page = document.createElement('div'); page.className = 'page'; page.style.width = W + 'mm'; page.style.height = H + 'mm';
-    page.innerHTML = '<div class="frame" style="' + (land ? 'grid-template-columns:1fr ' + Math.round(W * .24) + 'mm' : 'grid-template-rows:1fr ' + Math.round(H * .24) + 'mm') + '"><div class="mapbox" style="' + (land ? '' : 'border-right:0;border-bottom:.6mm solid #111') + '"><div class="map"></div></div><div class="info" style="' + (land ? '' : 'flex-direction:row') + '"></div></div>';
+    page.innerHTML = '<div class="frame" style="' + (land ? 'grid-template-columns:1fr ' + Math.round(W * .24) + 'mm' : 'grid-template-rows:1fr ' + Math.round(H * .24) + 'mm') + '"><div class="mapbox" style="' + (land ? '' : 'border-right:0;border-bottom:.6mm solid #111') + '"><div class="mapin"><div class="map"></div></div></div><div class="info" style="' + (land ? '' : 'flex-direction:row') + '"></div></div>';
     stage.appendChild(page);
     var mapEl = $('.map', page); pm = L.map(mapEl, { zoomControl: true, attributionControl: true, zoomSnap: .25, preferCanvas: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false });
     var bm = BASEMAPS[src.baseId]; if (bm && bm.u) L.tileLayer(bm.u, { attribution: bm.a, maxZoom: 22, maxNativeZoom: bm.max, subdomains: 'abc', crossOrigin: true }).addTo(pm);
@@ -1799,13 +1799,33 @@ function printLayout(src, o) {
     $$('.tick', page).forEach(function (t) { t.remove(); });
     if (C.grid) ticks();
   }
+  /* koordinat tepi gaya ArcGIS: label di pita margin putih di luar garis batas peta (neatline),
+     tidak terpotong & tidak menumpuk garis tepi; label yang saling tumpang tindih / terlalu dekat sudut dilewati */
   function ticks() {
-    var box = $('.mapbox', page), sz = pm.getSize(), c = crs || GEO.crsAuto({ type: 'Point', coordinates: [pm.getCenter().lng, pm.getCenter().lat] });
+    var box = $('.mapbox', page), inn = $('.mapin', page), sz = pm.getSize(), c = crs || GEO.crsAuto({ type: 'Point', coordinates: [pm.getCenter().lng, pm.getCenter().lat] });
+    var ox = inn.offsetLeft + inn.clientLeft, oy = inn.offsetTop + inn.clientTop, band = inn.offsetLeft, gap = 3; // px
     var nw = pm.containerPointToLatLng([0, 0]), se = pm.containerPointToLatLng([sz.x, sz.y]);
     var a = GEO.toUTM(nw.lng, nw.lat, c.zone, c.south), z = GEO.toUTM(se.lng, se.lat, c.zone, c.south), step = niceNum((z[0] - a[0]) / 4);
     var mid = GEO.toUTM(pm.getCenter().lng, pm.getCenter().lat, c.zone, c.south);
-    for (var e = Math.ceil(a[0] / step) * step; e < z[0]; e += step) { var ll = GEO.fromUTM(e, mid[1], c.zone, c.south), p = pm.latLngToContainerPoint([ll[1], ll[0]]); if (p.x < 25 || p.x > sz.x - 25) continue; ['top', 'bottom'].forEach(function (s) { var t = document.createElement('div'); t.className = 'tick'; t.style.left = p.x + 'px'; t.style[s] = 0; t.style.transform = 'translateX(-50%)'; t.textContent = fmt(e, 0) + ' mT'; box.appendChild(t); }); }
-    for (var n = Math.ceil(z[1] / step) * step; n < a[1]; n += step) { var l2 = GEO.fromUTM(mid[0], n, c.zone, c.south), q = pm.latLngToContainerPoint([l2[1], l2[0]]); if (q.y < 15 || q.y > sz.y - 15) continue; ['left', 'right'].forEach(function (s) { var t = document.createElement('div'); t.className = 'tick'; t.style.top = q.y + 'px'; t.style[s] = 0; t.style.transform = 'translateY(-50%) rotate(' + (s === 'left' ? -90 : 90) + 'deg)'; t.style.transformOrigin = s + ' center'; t.textContent = fmt(n, 0) + ' mU'; box.appendChild(t); }); }
+    function mark(x, y, w, h) { var m = document.createElement('div'); m.className = 'tick tm'; m.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; box.appendChild(m); }
+    function label(txt, side, pos) {
+      var t = document.createElement('div'); t.className = 'tick'; t.textContent = txt; box.appendChild(t);
+      var w = t.offsetWidth, h = t.offsetHeight, len = w; // panjang teks (setelah diputar menjadi tinggi untuk kiri/kanan)
+      var lo = side === 'top' || side === 'bottom' ? ox : oy, hi = lo + (side === 'top' || side === 'bottom' ? sz.x : sz.y);
+      if (pos - len / 2 < lo + 2 || pos + len / 2 > hi - 2) { t.remove(); return null; } // jangan keluar dari sudut peta
+      var cx, cy, rot = 0;
+      if (side === 'top') { cx = pos; cy = band / 2; } else if (side === 'bottom') { cx = pos; cy = oy + sz.y + inn.clientTop + band / 2; }
+      else if (side === 'left') { cx = band / 2; cy = pos; rot = -90; } else { cx = ox + sz.x + inn.clientLeft + band / 2; cy = pos; rot = 90; }
+      t.style.left = cx + 'px'; t.style.top = cy + 'px'; t.style.transform = 'translate(-50%,-50%)' + (rot ? ' rotate(' + rot + 'deg)' : '');
+      return { a: pos - len / 2, b: pos + len / 2, el: t };
+    }
+    function run(side, items) { var last = -1e9; items.forEach(function (it) { var r = label(it.t, side, it.p); if (!r) return; if (r.a < last + gap) { r.el.remove(); return; } last = r.b;
+      var L = Math.max(3, band * .28); if (side === 'top') mark(it.p, band - L, 1, L); else if (side === 'bottom') mark(it.p, oy + sz.y + inn.clientTop, 1, L); else if (side === 'left') mark(band - L, it.p, L, 1); else mark(ox + sz.x + inn.clientLeft, it.p, L, 1); }); }
+    var xs = [], ys = [];
+    for (var e = Math.ceil(a[0] / step) * step; e < z[0]; e += step) { var ll = GEO.fromUTM(e, mid[1], c.zone, c.south), p = pm.latLngToContainerPoint([ll[1], ll[0]]); xs.push({ p: ox + p.x, t: fmt(e, 0) + ' mT' }); }
+    for (var n = Math.ceil(z[1] / step) * step; n < a[1]; n += step) { var l2 = GEO.fromUTM(mid[0], n, c.zone, c.south), q = pm.latLngToContainerPoint([l2[1], l2[0]]); ys.push({ p: oy + q.y, t: fmt(n, 0) + ' mU' }); }
+    ys.sort(function (u, v) { return u.p - v.p; });
+    run('top', xs); run('bottom', xs); run('left', ys); run('right', ys);
   }
   function doPrint() {
     var wasFit = fit; fit = false; scaleStage();
